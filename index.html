@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PASLON OSIS</title>
+<style>
+    * { box-sizing:border-box; font-family:'Segoe UI', Arial, sans-serif; }
+  body {
+    margin:0; min-height:100vh; padding:28px 16px 60px;
+    background:linear-gradient(180deg,#dbeafe,#eff6ff 55%,#fdf2f8);
+    color:#1e3a5f; text-align:center; overflow-x:hidden;
+  }
+  h1 {
+    font-size:42px; margin:10px 0 6px; letter-spacing:1px;
+    color:#1e40af; animation:turun .8s ease both;
+  }
+  .sub { margin:0 0 20px; color:#475569; animation:turun .8s .15s ease both; }
+  @keyframes turun {
+    from { opacity:0; transform:translateY(-24px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  /* kotak buket bunga matahari */
+  #kotakBuket {
+    background:#000; border-radius:20px; padding:14px 8px;
+    margin:0 auto 8px; max-width:520px;
+    box-shadow:0 10px 30px rgba(30,64,175,.18);
+    animation:turun .8s .3s ease both;
+  }
+  #pilih { margin:6px; font-size:14px; color:#fff; max-width:95%; }
+  #buket { display:block; margin:auto; max-width:100%; }
+  button {
+    display:block; margin:18px auto; padding:14px 34px;
+    font-size:17px; font-weight:bold; color:#fff; cursor:pointer;
+    background:linear-gradient(135deg,#2563eb,#1e40af);
+    border:none; border-radius:999px;
+    box-shadow:0 8px 20px rgba(37,99,235,.35);
+    transition:transform .2s;
+  }
+  button:active { transform:scale(.95); }
+  button.sembunyi { display:none; }
+  button.muncul { animation:pop .5s ease both; }
+  @keyframes pop {
+    from { opacity:0; transform:scale(.7); }
+    to   { opacity:1; transform:scale(1); }
+  }
+  .paragraf {
+    display:none; width:100%; max-width:760px; margin:6px auto;
+    background:#fff; border-radius:20px; padding:26px 28px;
+    text-align:justify; line-height:1.85; font-size:16.5px;
+    box-shadow:0 10px 30px rgba(30,64,175,.12);
+    border-top:6px solid #93c5fd;
+  }
+  .paragraf.buka { display:block; animation:naik .7s ease both; }
+  @keyframes naik {
+    from { opacity:0; transform:translateY(36px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .paragraf h2 { text-align:center; margin:0 0 14px; color:#1e40af; }
+  .paragraf ul { margin:6px 0; padding-left:22px; }
+  #btnCoblos {
+    background:linear-gradient(135deg,#ec4899,#db2777);
+    font-size:20px; padding:16px 48px;
+    box-shadow:0 8px 22px rgba(236,72,153,.4);
+  }
+  #pesanAkhir {
+    display:none; font-size:21px; font-weight:bold; color:#db2777;
+    margin-top:18px;
+  }
+  #pesanAkhir.buka { display:block; animation:pop .6s ease both; }
+  #confetti { position:fixed; inset:0; pointer-events:none; }
+</style>
+</head>
+<body>
+
+<h1>PASLON OSIS</h1>
+<p class="sub">Coba isi kotak di bawah pakai poster kami</p>
+
+<div id="kotakBuket">
+  <input type="file" id="pilih" accept="image/*">
+  <canvas id="buket"></canvas>
+</div>
+
+<button id="btn1">BUKA</button>
+<div class="paragraf" id="p1">
+  <h2>KENALAN DULU YUK!!</h2>
+  <p>𝗛𝗔𝗟𝗢𝗢, 𝗪𝗔𝗥𝗚𝗔 𝗧𝗥𝗜𝗟𝗢𝗞𝗔 𝗛𝗜𝗚𝗛 𝗦𝗖𝗛𝗢𝗢𝗟!
+</p>
+  <p>Perkenalkan, kami adalah salah satu pasangan calon OSIS Triloka High School untuk periode 2027.</p>
+  <p>Saya, 𝗘𝗱𝗴𝗮𝗿 𝗠𝗮𝗵𝗲𝗻𝗱𝗿𝗮, mencalonkan diri sebagai Ketua OSIS bersama rekan saya, 𝗞𝗮𝗿𝗮𝗲𝗜 𝗢'𝘃𝗮𝗹𝘀 𝗭𝗮𝗶𝗹𝗮𝗻𝗱, sebagai calon Wakil Ketua OSIS.</p>
+  <p>Bagi kami, menjadi bagian dari pengurus OSIS bukan hanya tentang tanggung jawab, kedisiplinan, keadilan, dan keaktifan dalam menjalankan tugas, lebih dari itu, kami juga harus siap menerima kritik dan saran dari siapa pun, karena kami percaya, setiap masukan yang membangun merupakan kesempatan untuk belajar, memperbaiki diri, dan menjadi lebih baik.</p>
+  <p>Kami percaya bahwa OSIS yang baik adalah OSIS yang mau mendengar dan terbuka terhadap setiap pendapat, Jika diberi kesempatan untuk mengemban amanah ini, kami ingin menjadikan OSIS sebagai wadah bagi seluruh siswa untuk berkembang, menyampaikan aspirasi, dan merasa bahwa suara mereka benar-benar berarti.</p>
+  <p>Terima kasih telah meluangkan waktu untuk mengenal kami, setiap dukungan, masukan, dan kepercayaan yang diberikan tentu sangat berarti bagi kami.</p>
+  <p>𝗦𝗮𝗹𝗮𝗺 𝗵𝗮𝗻𝗴𝗮𝘁,
+𝗣𝗮𝘀𝗹𝗼𝗻 𝗢𝗦𝗜𝗦 𝟮𝟬𝟮𝟳
+Edgar Mahendra & Karael O’vals Zailand</p>
+</div>
+
+<button id="btn2" class="sembunyi">LANJUT</button>
+<div class="paragraf" id="p2">
+  <h2>PROGRAM KERJA KAMI</h2>
+  <ul>
+    <li>Student Of The Week</li>
+    <li>Kotak Aspirasi</li>
+    <li>Class Meeting</li>
+    <li>Talent Show</li>
+    <li>Hari Kebersamaan</li>
+    <li>OSIS Goes To Class</li>
+    <li>Weekly Challenge</li>
+    <li>Appreciation Day</li>
+  </ul>
+</div>
+
+<button id="btn3" class="sembunyi">LIHAT VISI MISI</button>
+<div class="paragraf" id="p3">
+  <h2>VISI</h2>
+  <p>Menjadikan OSIS sebagai organisasi yang aktif, kompak, dan bertanggung jawab, serta menjadi wadah bagi seluruh murid untuk berkembang, menyampaikan aspirasi, dan berpartisipasi, tidak hanya menjalankan kegiatan, tetapi juga mampu mendengarkan, merangkul, dan membawa dampak positif demi terciptanya lingkungan sekolah yang nyaman dan menyenangkan.</p>
+  <h2>MISI</h2>
+  <ul>
+    <li>Membangun kerja sama dan komunikasi yang baik antaranggota osis.</li>
+    <li>Menjalankan setiap program kerja dengan penuh tanggung jawab dan konsisten.</li>
+    <li>Mendengarkan serta menampung aspirasi dari seluruh murid.</li>
+    <li>Menciptakan kegiatan yang menarik, bermanfaat, dan bisa diikuti semua murid.</li>
+    <li>Menjadikan osis sebagai organisasi yang terbuka, adil, dan tidak membeda-bedakan.</li>
+  </ul>
+</div>
+
+<button id="btnCoblos" class="sembunyi">Coblos</button>
+<p id="pesanAkhir">Terimakasih sudah mencoblos, tapi ga kesimpan sih, sampai ketemu di hari pemilihan</p>
+
+<canvas id="confetti"></canvas>
+
+<script>
+// tombol buka paragraf satu-satu
+function pasang(btnId, paragrafId, btnBerikutnyaId){
+  const btn = document.getElementById(btnId);
+  btn.addEventListener('click', () => {
+    document.getElementById(paragrafId).classList.add('buka');
+    btn.style.display = 'none';
+    if (btnBerikutnyaId){
+      const next = document.getElementById(btnBerikutnyaId);
+      next.classList.remove('sembunyi');
+      next.classList.add('muncul');
+      next.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  });
+}
+pasang('btn1','p1','btn2');
+pasang('btn2','p2','btn3');
+pasang('btn3','p3','btnCoblos');
+
+// buket bunga matahari dari huruf
+const bcv = document.getElementById('buket');
+const bctx = bcv.getContext('2d');
+let titik = [], waktu = 0;
+
+document.getElementById('pilih').addEventListener('change', e => {
+  const img = new Image();
+  img.onload = () => buatAscii(img);
+  img.src = URL.createObjectURL(e.target.files[0]);
+});
+
+function buatAscii(img){
+  const kolom = 110;
+  const baris = Math.round(kolom * img.height / img.width * 0.55);
+  const kecil = document.createElement('canvas');
+  kecil.width = kolom; kecil.height = baris;
+  const kctx = kecil.getContext('2d');
+  kctx.drawImage(img, 0, 0, kolom, baris);
+  const data = kctx.getImageData(0,0,kolom,baris).data;
+  const chars = '@%#*+=-:. ';
+  titik = [];
+  for (let y=0;y<baris;y++){
+    for (let x=0;x<kolom;x++){
+      const i = (y*kolom+x)*4;
+      const r=data[i], g=data[i+1], b=data[i+2];
+      const terang = (r+g+b)/3;
+      if (terang < 18) continue;
+      const ch = chars[Math.floor((1-terang/255)*(chars.length-1))];
+      titik.push({x, y, ch, warna:`rgb(${r},${g},${b})`, kolom, baris});
+    }
+  }
+  bcv.width = Math.min(innerWidth - 60, 500);
+  bcv.height = bcv.width * baris / kolom * 1.8;
+}
+
+function animateBuket(){
+  waktu += 0.016;
+  bctx.fillStyle = '#000';
+  bctx.fillRect(0,0,bcv.width,bcv.height);
+  if (titik.length){
+    const lebarHuruf = bcv.width / titik[0].kolom;
+    bctx.font = (lebarHuruf*1.9) + 'px monospace';
+    bctx.textAlign = 'center';
+    for (const p of titik){
+      const goyang = Math.sin(waktu*1.3 + p.y*0.08) * 1.5;
+      bctx.fillStyle = p.warna;
+      bctx.fillText(p.ch,
+        (p.x+0.5)*lebarHuruf + goyang,
+        (p.y+1)*(bcv.height/titik[0].baris));
+    }
+  }
+  requestAnimationFrame(animateBuket);
+}
+animateBuket();
+
+// confetti pas coblos
+const cv = document.getElementById('confetti');
+const ctx = cv.getContext('2d');
+cv.width = innerWidth; cv.height = innerHeight;
+let potongan = [];
+const warna = ['#2563eb','#93c5fd','#ec4899','#f9a8d4','#ffd93d','#4ade80'];
+
+document.getElementById('btnCoblos').addEventListener('click', () => {
+  document.getElementById('pesanAkhir').classList.add('buka');
+  for (let i=0;i<180;i++){
+    potongan.push({
+      x: innerWidth/2, y: innerHeight*0.75,
+      vx: (Math.random()-0.5)*16,
+      vy: -(8 + Math.random()*10),
+      w: 6 + Math.random()*7, h: 8 + Math.random()*8,
+      putar: Math.random()*Math.PI,
+      vPutar: (Math.random()-0.5)*0.3,
+      c: warna[Math.floor(Math.random()*warna.length)]
+    });
+  }
+  requestAnimationFrame(jatuh);
+});
+
+function jatuh(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  potongan = potongan.filter(p => p.y < innerHeight + 30);
+  for (const p of potongan){
+    p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.vx *= 0.99;
+    p.putar += p.vPutar;
+    ctx.save();
+    ctx.translate(p.x,p.y); ctx.rotate(p.putar);
+    ctx.fillStyle = p.c;
+    ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+    ctx.restore();
+  }
+  if (potongan.length) requestAnimationFrame(jatuh);
+}
+</script>
+</body>
+</html>
