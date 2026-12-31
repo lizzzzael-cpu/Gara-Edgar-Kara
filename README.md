@@ -1,0 +1,2 @@
+# Gara-Edgar-Kara
+PASLON OSIS THS PERIODE 2027
